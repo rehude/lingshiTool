@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}百分比计算器 - 免费在线百分比工具{% endblock %}
+
+{% block description %}
+使用我们的免费在线百分比计算器，即时计算百分比、百分比增长、百分比下降和百分比差值。
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+```
+<div class="tool-header text-center">
+    <h1>百分比计算器</h1>
+    <p>快速准确地计算百分比。</p>
+</div>
+
+<div class="tool-container">
+
+    <h2>X 的 Y% 是多少？</h2>
+
+    <div class="input-group">
+        <input type="number" id="percent1" placeholder="百分比">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="number1" placeholder="数值">
+    </div>
+
+    <button class="btn" onclick="calculatePercentage()">
+        计算
+    </button>
+
+    <div id="result1" class="result-area"></div>
+
+    <hr style="margin:40px 0;">
+
+    <h2>X 是 Y 的百分之几？</h2>
+
+    <div class="input-group">
+        <input type="number" id="value2" placeholder="数值">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="total2" placeholder="总数">
+    </div>
+
+    <button class="btn" onclick="calculatePercentOf()">
+        计算
+    </button>
+
+    <div id="result2" class="result-area"></div>
+
+    <hr style="margin:40px 0;">
+
+    <h2>百分比增长 / 下降</h2>
+
+    <div class="input-group">
+        <input type="number" id="oldValue" placeholder="原值">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="newValue" placeholder="新值">
+    </div>
+
+    <button class="btn" onclick="calculateChange()">
+        计算
+    </button>
+
+    <div id="result3" class="result-area"></div>
+
+</div>
+
+<div class="seo-content">
+
+    <h2>什么是百分比计算器？</h2>
+
+    <p>
+        百分比计算器可帮助您快速计算百分比、
+        百分比增长、百分比下降和百分比差值，
+        无需手动计算。
+    </p>
+
+    <h2>如何使用此工具</h2>
+
+    <ol>
+        <li>选择百分比计算类型。</li>
+        <li>输入所需数值。</li>
+        <li>点击"计算"按钮。</li>
+        <li>即时查看结果。</li>
+    </ol>
+
+    <h2>百分比计算的常见用途</h2>
+
+    <ul>
+        <li>购物折扣</li>
+        <li>税费计算</li>
+        <li>考试成绩</li>
+        <li>商业报告</li>
+        <li>盈亏计算</li>
+    </ul>
+
+    <div class="faq-section">
+
+        <h2>常见问题</h2>
+
+        <details>
+            <summary>如何计算百分比？</summary>
+            <p>将数值除以总数，再乘以 100。</p>
+        </details>
+
+        <details>
+            <summary>如何计算百分比增长？</summary>
+            <p>用新值减去原值，除以原值，再乘以 100。</p>
+        </details>
+
+        <details>
+            <summary>可以计算折扣吗？</summary>
+            <p>是的。此计算器可以帮助计算折扣和节省金额。</p>
+        </details>
+
+    </div>
+
+</div>
+```
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+function calculatePercentage() {
+
+    let percent =
+        parseFloat(document.getElementById("percent1").value);
+
+    let number =
+        parseFloat(document.getElementById("number1").value);
+
+    let result = (percent / 100) * number;
+
+    let box = document.getElementById("result1");
+
+    box.innerHTML =
+        `<h3>结果：${result.toFixed(2)}</h3>`;
+
+    box.style.display = "block";
+}
+
+function calculatePercentOf() {
+
+    let value =
+        parseFloat(document.getElementById("value2").value);
+
+    let total =
+        parseFloat(document.getElementById("total2").value);
+
+    let result = (value / total) * 100;
+
+    let box = document.getElementById("result2");
+
+    box.innerHTML =
+        `<h3>${result.toFixed(2)}%</h3>`;
+
+    box.style.display = "block";
+}
+
+function calculateChange() {
+
+    let oldValue =
+        parseFloat(document.getElementById("oldValue").value);
+
+    let newValue =
+        parseFloat(document.getElementById("newValue").value);
+
+    let result =
+        ((newValue - oldValue) / oldValue) * 100;
+
+    let box = document.getElementById("result3");
+
+    let type =
+        result >= 0 ? "增长" : "下降";
+
+    box.innerHTML =
+        `<h3>${Math.abs(result).toFixed(2)}% ${type}</h3>`;
+
+    box.style.display = "block";
+}
+
+</script>
+
+{% endblock %}

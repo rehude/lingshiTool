@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}QR Code Generator - Free Online Tool{% endblock %}
+{% block title %}二维码生成器 - 免费在线工具{% endblock %}
 
 {% block description %}
-Generate QR codes instantly for URLs, text, emails, and more with our free QR Code Generator.
+使用我们的免费二维码生成器，即时生成网址、文本、电子邮件等内容的二维码。
 {% endblock %}
 
 {% block content %}
@@ -12,19 +12,19 @@ Generate QR codes instantly for URLs, text, emails, and more with our free QR Co
 
 ```
 <div class="tool-header text-center">
-    <h1>QR Code Generator</h1>
-    <p>Create QR codes instantly for websites, text, and more.</p>
+    <h1>二维码生成器</h1>
+    <p>即时为网站、文本等内容创建二维码。</p>
 </div>
 
 <div class="tool-container">
 
     <div class="input-group">
-        <label>Enter Text or URL</label>
+        <label>输入文本或网址</label>
         <input type="text" id="qrText" placeholder="https://example.com">
     </div>
 
     <button class="btn" onclick="generateQR()">
-        Generate QR Code
+        生成二维码
     </button>
 
     <div id="result" class="result-area">
@@ -35,37 +35,37 @@ Generate QR codes instantly for URLs, text, emails, and more with our free QR Co
 
 <div class="seo-content">
 
-    <h2>How to Use the QR Code Generator</h2>
+    <h2>如何使用二维码生成器</h2>
     <p>
-        Enter any website URL, text, email address, or phone number and click
-        Generate QR Code. Your QR code will be created instantly.
+        输入任意网址、文本、电子邮件地址或电话号码，点击
+        生成二维码，即可立即创建您的二维码。
     </p>
 
-    <h2>Benefits of QR Codes</h2>
+    <h2>二维码的优势</h2>
     <ul>
-        <li>Share links quickly</li>
-        <li>Easy mobile access</li>
-        <li>Useful for marketing campaigns</li>
-        <li>No typing required</li>
+        <li>快速分享链接</li>
+        <li>移动设备轻松访问</li>
+        <li>适用于营销活动</li>
+        <li>无需手动输入</li>
     </ul>
 
     <div class="faq-section">
 
-        <h2>Frequently Asked Questions</h2>
+        <h2>常见问题</h2>
 
         <details>
-            <summary>Are QR codes free?</summary>
-            <p>Yes, you can generate unlimited QR codes for free.</p>
+            <summary>二维码免费吗？</summary>
+            <p>是的，您可以免费生成无限数量的二维码。</p>
         </details>
 
         <details>
-            <summary>Can I create QR codes for URLs?</summary>
-            <p>Yes. URLs are one of the most common uses for QR codes.</p>
+            <summary>可以为网址创建二维码吗？</summary>
+            <p>可以。网址是二维码最常见的用途之一。</p>
         </details>
 
         <details>
-            <summary>Do QR codes expire?</summary>
-            <p>No. Static QR codes remain active permanently.</p>
+            <summary>二维码会过期吗？</summary>
+            <p>不会。静态二维码永久有效。</p>
         </details>
 
     </div>
@@ -86,7 +86,7 @@ function generateQR() {
     const text = document.getElementById("qrText").value;
 
     if (!text) {
-        alert("Please enter text or URL");
+        alert("请输入文本或网址");
         return;
     }
 

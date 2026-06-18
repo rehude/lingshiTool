@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}工具管理 - 管理后台{% endblock %}
+{% block description %}管理工具 - 上传 HTML 模板和 Python 脚本。{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 960px; margin-top: 2rem;">
+
+  <div class="tool-header text-center">
+    <h1><i class="fas fa-screwdriver-wrench"></i> 工具管理</h1>
+    <p>以上传 HTML 模板的方式添加新工具，可附带 Python 后端脚本。</p>
+  </div>
+
+  <!-- Add Tool Form -->
+  <div class="tool-container" style="margin-bottom: 2rem;">
+    <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-plus-circle"></i> 添加新工具</h2>
+
+    <form action="/admin/tool/add" method="POST" enctype="multipart/form-data">
+      <div class="input-group">
+        <label for="id">工具 ID（自动生成 slug，仅限小写字母和连字符）</label>
+        <input type="text" id="id" name="id" placeholder="my-new-tool" required>
+      </div>
+
+      <div class="input-group">
+        <label for="name">显示名称</label>
+        <input type="text" id="name" name="name" placeholder="My New Tool" required>
+      </div>
+
+      <div class="input-group">
+        <label for="description">简短描述</label>
+        <input type="text" id="description" name="description" placeholder="描述该工具的用途...">
+      </div>
+
+      <div class="input-group">
+        <label for="icon">Font Awesome 图标类名</label>
+        <input type="text" id="icon" name="icon" value="fa-wrench" placeholder="fa-wrench">
+        <small>浏览：<a href="https://fontawesome.com/icons" target="_blank" rel="noopener">fontawesome.com/icons</a></small>
+      </div>
+
+      <div class="input-group">
+        <label for="html_file">HTML 模板文件</label>
+        <p style="margin: 0.3rem 0 0.5rem; font-size: 0.85rem; color: var(--text-muted, #888);">
+            必须扩展 base.html，包含 {% raw %}{% block content %}{% endraw %} 等。查看 <a href="https://github.com/tashfeenafifa65-bit/utility-tools-hub/blob/main/DEVELOPMENT.md" target="_blank">DEVELOPMENT.md</a> 了解模板规范。
+        </p>
+        <div class="file-drop-area" id="html-drop" style="border: 2px dashed var(--glass-border, #444); padding: 2rem; border-radius: 0.75rem; text-align: center; cursor: pointer; transition: 0.3s;">
+          <i class="fas fa-file-code" style="font-size: 2rem; color: var(--accent-color, #6366f1); margin-bottom: 0.5rem; display: block;"></i>
+          <p style="margin: 0;">点击选择或拖拽 <code>.html</code> 文件</p>
+          <input type="file" id="html_file" name="html_file" accept=".html" required style="display: none;">
+          <p id="html-name" style="margin-top: 0.5rem; color: var(--accent-color, #6366f1); font-weight: 600;"></p>
+        </div>
+      </div>
+
+      <div class="input-group" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <label for="has_python" style="margin: 0;">需要 Python 后端？</label>
+        <input type="checkbox" id="has_python" name="has_python" onchange="togglePythonUpload()">
+      </div>
+
+      <div class="input-group" id="python-upload-group" style="display: none;">
+        <label for="python_file">Python 脚本文件</label>
+        <p style="margin: 0.3rem 0 0.5rem; font-size: 0.85rem; color: var(--text-muted, #888);">
+            必须定义 <code>register(app)</code> 函数，用于在 <code>/api/run/&lt;tool-id&gt;/...</code> 下注册 Flask 路由。
+        </p>
+        <div class="file-drop-area" id="py-drop" style="border: 2px dashed var(--glass-border, #444); padding: 2rem; border-radius: 0.75rem; text-align: center; cursor: pointer; transition: 0.3s;">
+          <i class="fab fa-python" style="font-size: 2rem; color: var(--accent-color, #6366f1); margin-bottom: 0.5rem; display: block;"></i>
+          <p style="margin: 0;">点击选择或拖拽 <code>.py</code> 文件</p>
+          <input type="file" id="python_file" name="python_file" accept=".py" style="display: none;">
+          <p id="py-name" style="margin-top: 0.5rem; color: var(--accent-color, #6366f1); font-weight: 600;"></p>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">
+        <i class="fas fa-plus"></i> 添加工具
+      </button>
+    </form>
+  </div>
+
+  <!-- Tool List -->
+  <div class="tool-container">
+    <h2 style="margin-bottom: 1rem;"><i class="fas fa-list"></i> 现有工具（共 {{ tools|length }} 个）</h2>
+
+    {% if tools %}
+      <div style="display: grid; gap: 0.75rem;">
+        {% for tool in tools %}
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--glass-border, rgba(255,255,255,0.1)); border-radius: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="flex: 1; min-width: 200px;">
+            <strong><i class="fas {{ tool.icon }}"></i> {{ tool.name }}</strong>
+            <span style="color: var(--text-muted, #888); margin-left: 0.5rem; font-size: 0.85rem;">({{ tool.id }})</span>
+            {% if tool.has_python %}
+              <span style="background: var(--accent-color, #6366f1); color: #fff; padding: 0.15rem 0.5rem; border-radius: 0.3rem; font-size: 0.75rem; margin-left: 0.5rem;">py</span>
+            {% endif %}
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <a href="/tool/{{ tool.id }}" target="_blank" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">打开</a>
+            <form action="/admin/tool/{{ tool.id }}/delete" method="POST" onsubmit="return confirm('确认删除 {{ tool.name }} ？')" style="margin: 0;">
+              <button type="submit" style="background: #ef4444; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.85rem;">
+                <i class="fas fa-trash"></i> 删除
+              </button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted, #888);">暂无工具。请在上面添加！</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Slugify tool ID as user types display name
+  document.getElementById('name').addEventListener('input', function() {
+    var slug = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    document.getElementById('id').value = slug;
+  });
+
+  function togglePythonUpload() {
+    var checked = document.getElementById('has_python').checked;
+    document.getElementById('python-upload-group').style.display = checked ? 'block' : 'none';
+  }
+
+  // File drop for HTML
+  (function() {
+    var drop = document.getElementById('html-drop');
+    var input = document.getElementById('html_file');
+    var label = document.getElementById('html-name');
+    drop.addEventListener('click', function() { input.click(); });
+    input.addEventListener('change', function() {
+      if (input.files.length) { label.textContent = input.files[0].name; }
+    });
+    drop.addEventListener('dragover', function(e) { e.preventDefault(); drop.style.background = 'rgba(99,102,241,0.1)'; });
+    drop.addEventListener('dragleave', function() { drop.style.background = ''; });
+    drop.addEventListener('drop', function(e) {
+      e.preventDefault();
+      input.files = e.dataTransfer.files;
+      if (input.files.length) { label.textContent = input.files[0].name; }
+      drop.style.background = '';
+    });
+  })();
+
+  // File drop for Python
+  (function() {
+    var drop = document.getElementById('py-drop');
+    var input = document.getElementById('python_file');
+    var label = document.getElementById('py-name');
+    drop.addEventListener('click', function() { input.click(); });
+    input.addEventListener('change', function() {
+      if (input.files.length) { label.textContent = input.files[0].name; }
+    });
+    drop.addEventListener('dragover', function(e) { e.preventDefault(); drop.style.background = 'rgba(99,102,241,0.1)'; });
+    drop.addEventListener('dragleave', function() { drop.style.background = ''; });
+    drop.addEventListener('drop', function(e) {
+      e.preventDefault();
+      input.files = e.dataTransfer.files;
+      if (input.files.length) { label.textContent = input.files[0].name; }
+      drop.style.background = '';
+    });
+  })();
+</script>
+{% endblock %}

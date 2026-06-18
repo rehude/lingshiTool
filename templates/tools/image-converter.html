@@ -1,70 +1,70 @@
 {% extends "base.html" %}
 
-{% block title %}Image to PDF Converter - Free Online Tools{% endblock %}
-{% block description %}Convert your JPG, PNG, or other images to high-quality PDF files for free and offline-secure.{% endblock %}
+{% block title %}图片转PDF - 免费在线工具{% endblock %}
+{% block description %}免费将您的 JPG、PNG 或其他图片转换为高质量的 PDF 文件，过程安全且完全离线。{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Image to PDF</h1>
-        <p>Turn your photos and scans into a single PDF document.</p>
+        <h1>图片转PDF</h1>
+        <p>将您的照片和扫描件转换为单个 PDF 文档。</p>
     </div>
 
     <div class="tool-container">
         <form action="/convert-image" method="POST" enctype="multipart/form-data" id="converter-form">
             <div class="input-group">
-                <label for="image">Select Image File (JPG, PNG):</label>
+                <label for="image">选择图片文件（JPG、PNG）：</label>
                 <div class="file-drop-area" id="drop-area" style="border: 2px dashed var(--glass-border); padding: 3rem; border-radius: 1rem; text-align: center; cursor: pointer; transition: 0.3s;">
                     <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;"></i>
-                    <p>Click to browse or drag & drop image here</p>
+                    <p>点击浏览或将图片拖拽到此处</p>
                     <input type="file" id="image" name="image" accept="image/*" required style="display: none;">
                     <p id="file-name" style="margin-top: 1rem; color: var(--accent-color); font-weight: 600;"></p>
                 </div>
             </div>
             
-            <button type="submit" class="btn" style="width: 100%;">Convert to PDF <i class="fas fa-file-pdf"></i></button>
+            <button type="submit" class="btn" style="width: 100%;">转换为 PDF <i class="fas fa-file-pdf"></i></button>
         </form>
 
         <div id="progress" class="result-area" style="text-align: center;">
-            <p>Processing your image... please wait.</p>
+            <p>正在处理您的图片，请稍候...</p>
         </div>
     </div>
 </div>
 <div class="seo-content">
-    <h2>How to Convert Images to PDF</h2>
+    <h2>如何将图片转换为 PDF</h2>
     <p>
-        Upload your image file, click Convert, and download the generated PDF instantly.
-        Our tool supports common image formats including JPG, JPEG, and PNG.
+        上传您的图片文件，点击转换，即可立即下载生成的 PDF。
+        我们的工具支持常见的图片格式，包括 JPG、JPEG 和 PNG。
     </p>
 
-    <h2>Why Convert Images to PDF?</h2>
+    <h2>为什么将图片转换为 PDF？</h2>
     <ul>
-        <li>Easy document sharing.</li>
-        <li>Professional file format.</li>
-        <li>Compatible with all devices.</li>
-        <li>Ideal for reports and applications.</li>
+        <li>便于文档共享。</li>
+        <li>专业的文件格式。</li>
+        <li>兼容所有设备。</li>
+        <li>非常适合报告和申请材料。</li>
     </ul>
 
-    <h2>Frequently Asked Questions</h2>
+    <h2>常见问题</h2>
 
     <details>
-        <summary>Which image formats are supported?</summary>
-        <p>JPG, JPEG, PNG, and most standard image formats.</p>
+        <summary>支持哪些图片格式？</summary>
+        <p>支持 JPG、JPEG、PNG 以及大多数标准图片格式。</p>
     </details>
 
     <details>
-        <summary>Is image quality preserved?</summary>
-        <p>Yes, the tool maintains high image quality during conversion.</p>
+        <summary>图片质量会保留吗？</summary>
+        <p>会的，该工具在转换过程中会保持高图片质量。</p>
     </details>
 
     <details>
-        <summary>Is this converter free?</summary>
-        <p>Yes, completely free to use.</p>
+        <summary>这个转换器免费吗？</summary>
+        <p>是的，完全免费使用。</p>
     </details>
 
     <details>
-        <summary>Do you store uploaded images?</summary>
-        <p>No, uploaded files are processed only for conversion.</p>
+        <summary>你们会存储上传的图片吗？</summary>
+        <p>不会，上传的文件仅用于转换处理。</p>
     </details>
 </div>
 {% endblock %}
@@ -79,7 +79,7 @@
 
     fileInput.addEventListener('change', (e) => {
         if (fileInput.files.length > 0) {
-            fileName.innerText = `Selected: ${fileInput.files[0].name}`;
+            fileName.innerText = `已选择: ${fileInput.files[0].name}`;
             dropArea.style.borderColor = 'var(--accent-color)';
         }
     });
@@ -98,7 +98,7 @@
         e.preventDefault();
         fileInput.files = e.dataTransfer.files;
         if (fileInput.files.length > 0) {
-            fileName.innerText = `Selected: ${fileInput.files[0].name}`;
+            fileName.innerText = `已选择: ${fileInput.files[0].name}`;
             dropArea.style.borderColor = 'var(--accent-color)';
         }
         dropArea.style.background = 'transparent';

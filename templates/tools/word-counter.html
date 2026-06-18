@@ -1,108 +1,103 @@
 {% extends "base.html" %}
 
-{% block title %}Word Counter - Free Online Tools{% endblock %}
-{% block description %}Analyze your text with our Word Counter. Get instant count of words, characters, sentences, and paragraphs.{% endblock %}
+{% block title %}字数统计 - 免费在线工具{% endblock %}
+{% block description %}使用我们的字数统计工具分析您的文本。即时获取字数、字符数、句数和段落数。{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Word Counter</h1>
-        <p>Analyze your text for length and structure.</p>
+        <h1>字数统计</h1>
+        <p>分析您的文本长度和结构。</p>
     </div>
 
     <div class="tool-container">
         <div class="input-group">
-            <label for="text-input">Paste your text here:</label>
-            <textarea id="text-input" rows="10" placeholder="Start typing or paste text..."></textarea>
+            <label for="text-input">在此粘贴您的文本：</label>
+            <textarea id="text-input" rows="10" placeholder="开始输入或粘贴文本..."></textarea>
         </div>
         
         <div class="stats-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
             <div class="stat-card" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; text-align: center;">
                 <span id="word-count">0</span>
-                <p>Words</p>
+                <p>字数</p>
             </div>
             <div class="stat-card" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; text-align: center;">
                 <span id="char-count">0</span>
-                <p>Characters</p>
+                <p>字符数</p>
             </div>
             <div class="stat-card" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; text-align: center;">
                 <span id="sentence-count">0</span>
-                <p>Sentences</p>
+                <p>句数</p>
             </div>
             <div class="stat-card" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; text-align: center;">
                 <span id="paragraph-count">0</span>
-                <p>Paragraphs</p>
+                <p>段落数</p>
             </div>
         </div>
     </div>
 </div>
 <div class="seo-content">
 
-    <h2>How to Use the Word Counter</h2>
+    <h2>如何使用字数统计工具</h2>
     <p>
-        Our free Word Counter tool helps you instantly count words, characters,
-        sentences, and paragraphs in any text. Simply paste or type your content
-        into the text box and the statistics will update automatically.
+        我们的免费字数统计工具帮助您即时统计任何文本中的字数、字符数、句数和段落数。
+        只需将内容粘贴或输入到文本框中，统计数据便会自动更新。
     </p>
 
-    <h2>Why Use a Word Counter?</h2>
+    <h2>为什么使用字数统计工具？</h2>
     <p>
-        Writers, students, bloggers, journalists, marketers, and content creators
-        often need to meet specific word limits. A Word Counter helps ensure your
-        content meets requirements while improving readability and organization.
+        作家、学生、博主、记者、营销人员和内容创作者经常需要满足特定的字数限制。
+        字数统计工具有助于确保您的内容符合要求，同时提高可读性和组织性。
     </p>
 
-    <h2>Features of Our Word Counter</h2>
+    <h2>我们的字数统计工具功能</h2>
     <ul>
-        <li>Real-time word count.</li>
-        <li>Character count with and without spaces.</li>
-        <li>Sentence and paragraph counting.</li>
-        <li>Fast and accurate text analysis.</li>
-        <li>Works on desktop and mobile devices.</li>
+        <li>实时字数统计。</li>
+        <li>含空格和不含空格的字符统计。</li>
+        <li>句数和段落数统计。</li>
+        <li>快速准确的文本分析。</li>
+        <li>支持桌面端和移动端。</li>
     </ul>
 
-    <h2>Who Can Use This Tool?</h2>
+    <h2>谁可以使用这个工具？</h2>
     <p>
-        This tool is useful for students writing assignments, bloggers creating
-        articles, authors drafting books, social media managers preparing posts,
-        and professionals writing reports or emails.
+        这个工具适用于写作业的学生、创作文章的博主、起草书籍的作者、准备帖子的社交媒体管理者以及撰写报告或邮件的专业人士。
     </p>
 
-    <h2>Frequently Asked Questions</h2>
+    <h2>常见问题</h2>
 
     <details>
-        <summary>What is a Word Counter?</summary>
+        <summary>什么是字数统计工具？</summary>
         <p>
-            A Word Counter is a tool that counts the number of words,
-            characters, sentences, and paragraphs in a text.
+            字数统计工具是一种统计文本中字数、字符数、句数和段落数的工具。
         </p>
     </details>
 
     <details>
-        <summary>Is this Word Counter free?</summary>
+        <summary>这个字数统计工具免费吗？</summary>
         <p>
-            Yes, our online Word Counter is completely free.
+            是的，我们的在线字数统计工具完全免费。
         </p>
     </details>
 
     <details>
-        <summary>Does the tool store my text?</summary>
+        <summary>这个工具会存储我的文本吗？</summary>
         <p>
-            No. Your text is processed instantly and is not stored.
+            不会。您的文本会即时处理且不会被存储。
         </p>
     </details>
 
     <details>
-        <summary>Can I count words in large documents?</summary>
+        <summary>可以统计大型文档中的字数吗？</summary>
         <p>
-            Yes, the tool can handle long articles, essays, and reports.
+            可以，该工具可以处理长篇文章、论文和报告。
         </p>
     </details>
 
     <details>
-        <summary>Is the word count accurate?</summary>
+        <summary>字数统计准确吗？</summary>
         <p>
-            Yes, the tool uses standard word-counting methods for reliable results.
+            是的，该工具使用标准的字数统计方法，结果可靠。
         </p>
     </details>
 

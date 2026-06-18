@@ -1,29 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Contact Us - ToolHub{% endblock %}
+{% block title %}联系我们 - ToolHub{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Contact Us</h1>
-        <p>Have a suggestion or found a bug? We'd love to hear from you.</p>
+        <h1>联系我们</h1>
+        <p>有建议或发现了 Bug？我们很乐意听取您的意见。</p>
     </div>
 
     <div class="tool-container">
         <form action="/contact" method="POST">
             <div class="input-group">
-                <label for="name">Your Name:</label>
-                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                <label for="name">您的姓名：</label>
+                <input type="text" id="name" name="name" placeholder="张三" required>
             </div>
             <div class="input-group">
-                <label for="email">Your Email:</label>
-                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                <label for="email">您的邮箱：</label>
+                <input type="email" id="email" name="email" placeholder="zhangsan@example.com" required>
             </div>
             <div class="input-group">
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+                <label for="message">留言：</label>
+                <textarea id="message" name="message" rows="5" placeholder="请告诉我们您的想法……" required></textarea>
             </div>
-            <button type="submit" class="btn" style="width: 100%;">Send Message <i class="fas fa-paper-plane"></i></button>
+            <button type="submit" class="btn" style="width: 100%;">发送留言 <i class="fas fa-paper-plane"></i></button>
         </form>
     </div>
 </div>

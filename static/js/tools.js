@@ -1,7 +1,7 @@
 // Shared utility functions for ToolHub
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('ToolHub initialized.');
+    console.log('ToolHub 已初始化。');
     
     // Add smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

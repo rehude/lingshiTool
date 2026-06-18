@@ -1,28 +1,28 @@
 {% extends "base.html" %}
 
-{% block title %}Image Converter - Convert JPG, PNG, WEBP Online{% endblock %}
+{% block title %}图片格式转换 - 在线转换 JPG、PNG、WEBP{% endblock %}
 
 {% block description %}
-Convert images between JPG, PNG, WEBP and other formats online for free.
+免费在线转换图片格式，支持 JPG、PNG、WEBP 等多种格式互转。
 {% endblock %}
 
 {% block content %}
 <div class="container">
 
     <div class="tool-header text-center">
-        <h1>Image Converter</h1>
-        <p>Convert images between JPG, PNG and WEBP formats instantly.</p>
+        <h1>图片格式转换</h1>
+        <p>在 JPG、PNG 和 WEBP 格式之间即时转换图片。</p>
     </div>
 
     <div class="tool-container">
 
         <div class="input-group">
-            <label>Select Image</label>
+            <label>选择图片</label>
             <input type="file" id="imageInput" accept="image/*">
         </div>
 
         <div class="input-group">
-            <label>Convert To</label>
+            <label>转换为</label>
             <select id="format">
                 <option value="image/png">PNG</option>
                 <option value="image/jpeg">JPG</option>
@@ -31,12 +31,12 @@ Convert images between JPG, PNG, WEBP and other formats online for free.
         </div>
 
         <button class="btn" onclick="convertImage()">
-            Convert Image
+            转换图片
         </button>
 
         <div id="result" class="result-area">
             <a id="downloadLink" class="btn" download>
-                Download Converted Image
+                下载转换后的图片
             </a>
         </div>
 
@@ -44,49 +44,48 @@ Convert images between JPG, PNG, WEBP and other formats online for free.
 
     <div class="seo-content">
 
-        <h2>What Is an Image Converter?</h2>
+        <h2>什么是图片格式转换？</h2>
 
         <p>
-            An image converter allows you to change image formats such as JPG,
-            PNG, and WEBP. This helps improve compatibility, reduce file size,
-            and optimize images for websites and social media.
+            图片格式转换工具可以让您更改图片格式，如 JPG、PNG 和 WEBP。
+            这有助于提高兼容性、减小文件体积，并优化用于网站和社交媒体的图片。
         </p>
 
-        <h2>Supported Formats</h2>
+        <h2>支持的格式</h2>
 
         <ul>
-            <li>JPG to PNG</li>
-            <li>PNG to JPG</li>
-            <li>JPG to WEBP</li>
-            <li>WEBP to JPG</li>
+            <li>JPG 转 PNG</li>
+            <li>PNG 转 JPG</li>
+            <li>JPG 转 WEBP</li>
+            <li>WEBP 转 JPG</li>
         </ul>
 
-        <h2>How to Use</h2>
+        <h2>使用方法</h2>
 
         <ol>
-            <li>Select an image.</li>
-            <li>Choose the output format.</li>
-            <li>Click Convert Image.</li>
-            <li>Download the converted file.</li>
+            <li>选择一张图片。</li>
+            <li>选择输出格式。</li>
+            <li>点击转换图片。</li>
+            <li>下载转换后的文件。</li>
         </ol>
 
         <div class="faq-section">
 
-            <h2>Frequently Asked Questions</h2>
+            <h2>常见问题</h2>
 
             <details>
-                <summary>Which formats are supported?</summary>
-                <p>Currently JPG, PNG, and WEBP formats are supported.</p>
+                <summary>支持哪些格式？</summary>
+                <p>目前支持 JPG、PNG 和 WEBP 格式。</p>
             </details>
 
             <details>
-                <summary>Will image quality be affected?</summary>
-                <p>Quality depends on the selected format and compression method.</p>
+                <summary>图片质量会受影响吗？</summary>
+                <p>质量取决于所选的格式和压缩方式。</p>
             </details>
 
             <details>
-                <summary>Is this tool free?</summary>
-                <p>Yes, our Image Converter is completely free to use.</p>
+                <summary>这个工具免费吗？</summary>
+                <p>是的，我们的图片格式转换工具完全免费使用。</p>
             </details>
 
         </div>
@@ -104,7 +103,7 @@ function convertImage() {
     const file = document.getElementById('imageInput').files[0];
 
     if (!file) {
-        alert('Please select an image');
+        alert('请选择一张图片');
         return;
     }
 

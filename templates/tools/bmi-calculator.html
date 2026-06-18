@@ -1,36 +1,36 @@
 {% extends "base.html" %}
 
-{% block title %}BMI Calculator – Free Body Mass Index Calculator{% endblock %}
+{% block title %}BMI计算器 - 免费身体质量指数计算器{% endblock %}
 
 {% block description %}
-Calculate your Body Mass Index (BMI) instantly using your height and weight. Free online BMI calculator.
+使用您的身高和体重即时计算身体质量指数（BMI）。免费在线BMI计算器。
 {% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>BMI Calculator</h1>
-        <p>Calculate your Body Mass Index instantly.</p>
+        <h1>BMI计算器</h1>
+        <p>即时计算您的身体质量指数。</p>
     </div>
 
     <div class="tool-container">
 
         <div class="input-group">
-            <label>Weight (kg)</label>
-            <input type="number" id="weight" placeholder="Enter weight">
+            <label>体重（公斤）</label>
+            <input type="number" id="weight" placeholder="请输入体重">
         </div>
 
         <div class="input-group">
-            <label>Height (cm)</label>
-            <input type="number" id="height" placeholder="Enter height">
+            <label>身高（厘米）</label>
+            <input type="number" id="height" placeholder="请输入身高">
         </div>
 
         <button class="btn" onclick="calculateBMI()">
-            Calculate BMI
+            计算BMI
         </button>
 
         <div id="result" class="result-area">
-            <h3>Your BMI Result</h3>
+            <h3>您的BMI结果</h3>
             <div id="bmi-result"></div>
         </div>
 
@@ -38,46 +38,46 @@ Calculate your Body Mass Index (BMI) instantly using your height and weight. Fre
 
     <div class="seo-content">
 
-        <h2>What is BMI?</h2>
+        <h2>什么是BMI？</h2>
 
         <p>
-        BMI (Body Mass Index) is a simple measurement that uses your height and weight
-        to estimate whether your body weight falls within a healthy range.
+        BMI（身体质量指数）是一种简单的衡量指标，通过身高和体重
+        来评估您的体重是否处于健康范围。
         </p>
 
-        <h2>How to Use the BMI Calculator</h2>
+        <h2>如何使用BMI计算器</h2>
 
         <p>
-        Enter your weight in kilograms and your height in centimeters.
-        Click the Calculate BMI button to instantly view your BMI score and category.
+        输入您的体重（公斤）和身高（厘米）。
+        点击"计算BMI"按钮，即时查看您的BMI得分和所属类别。
         </p>
 
-        <h2>BMI Categories</h2>
+        <h2>BMI分类</h2>
 
         <ul>
-            <li>Underweight: Below 18.5</li>
-            <li>Normal Weight: 18.5 – 24.9</li>
-            <li>Overweight: 25 – 29.9</li>
-            <li>Obese: 30 and above</li>
+            <li>体重过轻：低于 18.5</li>
+            <li>正常体重：18.5 – 24.9</li>
+            <li>超重：25 – 29.9</li>
+            <li>肥胖：30 及以上</li>
         </ul>
 
         <div class="faq-section">
 
-            <h2>Frequently Asked Questions</h2>
+            <h2>常见问题</h2>
 
             <details>
-                <summary>What is a healthy BMI?</summary>
-                <p>A BMI between 18.5 and 24.9 is generally considered healthy.</p>
+                <summary>健康的BMI范围是多少？</summary>
+                <p>BMI 在 18.5 到 24.9 之间通常被认为是健康的。</p>
             </details>
 
             <details>
-                <summary>Is BMI accurate?</summary>
-                <p>BMI is a useful screening tool but does not directly measure body fat percentage.</p>
+                <summary>BMI准确吗？</summary>
+                <p>BMI 是一种有用的筛查工具，但不能直接测量体脂率。</p>
             </details>
 
             <details>
-                <summary>Can athletes have a high BMI?</summary>
-                <p>Yes. Athletes may have higher BMI values because muscle weighs more than fat.</p>
+                <summary>运动员的BMI会偏高吗？</summary>
+                <p>会的。运动员的BMI值可能较高，因为肌肉比脂肪更重。</p>
             </details>
 
         </div>
@@ -94,7 +94,7 @@ function calculateBMI() {
     let height = parseFloat(document.getElementById("height").value);
 
     if (!weight || !height) {
-        alert("Please enter height and weight");
+        alert("请输入身高和体重");
         return;
     }
 
@@ -103,13 +103,13 @@ function calculateBMI() {
     let category = "";
 
     if (bmi < 18.5)
-        category = "Underweight";
+        category = "体重过轻";
     else if (bmi < 25)
-        category = "Normal Weight";
+        category = "正常体重";
     else if (bmi < 30)
-        category = "Overweight";
+        category = "超重";
     else
-        category = "Obese";
+        category = "肥胖";
 
     document.getElementById("bmi-result").innerHTML =
         `<h2>${bmi.toFixed(2)}</h2>

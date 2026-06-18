@@ -1,86 +1,86 @@
 {% extends "base.html" %}
 
-{% block title %}Case Converter - Free Online Tools{% endblock %}
-{% block description %}Convert your text to Uppercase, Lowercase, Title Case, or Sentence Case instantly.{% endblock %}
+{% block title %}大小写转换器 - 免费在线工具{% endblock %}
+{% block description %}即时将您的文本转换为全大写、全小写、首字母大写或句首大写格式。{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Case Converter</h1>
-        <p>Change your text case with a single click.</p>
+        <h1>大小写转换器</h1>
+        <p>一键更改您的文本大小写。</p>
     </div>
 
     <div class="tool-container">
         <div class="input-group">
-            <label for="case-text">Enter your text:</label>
-            <textarea id="case-text" rows="8" placeholder="Paste your text here..."></textarea>
+            <label for="case-text">请输入文本：</label>
+            <textarea id="case-text" rows="8" placeholder="在此粘贴文本..."></textarea>
         </div>
         
         <div class="btn-group" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <button class="btn" onclick="convertCase('upper')">UPPERCASE</button>
-            <button class="btn" onclick="convertCase('lower')">lowercase</button>
-            <button class="btn" onclick="convertCase('title')">Title Case</button>
-            <button class="btn" onclick="convertCase('sentence')">Sentence case</button>
+            <button class="btn" onclick="convertCase('upper')">全大写</button>
+            <button class="btn" onclick="convertCase('lower')">全小写</button>
+            <button class="btn" onclick="convertCase('title')">首字母大写</button>
+            <button class="btn" onclick="convertCase('sentence')">句首大写</button>
         </div>
 
         <div id="result" class="result-area" style="margin-top: 2rem;">
-            <label>Converted Text:</label>
+            <label>转换结果：</label>
             <textarea id="case-result" rows="8" readonly style="background: rgba(0,0,0,0.2);"></textarea>
-            <button class="btn" style="margin-top: 1rem; padding: 0.5rem 1rem;" onclick="copyResult()">Copy to Clipboard</button>
+            <button class="btn" style="margin-top: 1rem; padding: 0.5rem 1rem;" onclick="copyResult()">复制到剪贴板</button>
         </div>
     </div>
 </div>
 <div class="seo-content">
 
-    <h2>How to Use the Case Converter</h2>
+    <h2>如何使用大小写转换器</h2>
     <p>
-        Our free Case Converter helps you quickly transform text into different letter formats.
-        Simply enter or paste your text, choose the desired case style, and instantly get the converted result.
+        我们的免费大小写转换器可帮助您快速将文本转换为不同的字母格式。
+        只需输入或粘贴文本，选择所需的大小写样式，即可即时获得转换结果。
     </p>
 
-    <h2>Available Text Case Formats</h2>
+    <h2>可用的文本大小写格式</h2>
     <ul>
-        <li><strong>UPPERCASE:</strong> Converts all letters to capital letters.</li>
-        <li><strong>lowercase:</strong> Converts all letters to small letters.</li>
-        <li><strong>Title Case:</strong> Capitalizes the first letter of each word.</li>
-        <li><strong>Sentence case:</strong> Capitalizes the first letter of each sentence.</li>
-        <li><strong>Toggle Case:</strong> Switches uppercase letters to lowercase and vice versa.</li>
+        <li><strong>全大写：</strong>将所有字母转换为大写。</li>
+        <li><strong>全小写：</strong>将所有字母转换为小写。</li>
+        <li><strong>首字母大写：</strong>将每个单词的首字母大写。</li>
+        <li><strong>句首大写：</strong>将每个句子的首字母大写。</li>
+        <li><strong>大小写互换：</strong>将大写字母转换为小写，小写字母转换为大写。</li>
     </ul>
 
-    <h2>Benefits of Using a Case Converter</h2>
+    <h2>使用大小写转换器的优势</h2>
     <p>
-        Case conversion tools save time when editing articles, blog posts, emails,
-        social media content, academic assignments, and professional documents.
+        在编辑文章、博客文章、电子邮件、社交媒体内容、学术作业
+        和专业文档时，大小写转换工具可以节省大量时间。
     </p>
 
-    <h2>Frequently Asked Questions</h2>
+    <h2>常见问题</h2>
 
     <details>
-        <summary>What is a Case Converter?</summary>
+        <summary>什么是大小写转换器？</summary>
         <p>
-            A Case Converter is an online tool that changes text formatting between
-            uppercase, lowercase, title case, sentence case, and other formats.
+            大小写转换器是一种在线工具，可在全大写、全小写、首字母大写、
+            句首大写等格式之间转换文本。
         </p>
     </details>
 
     <details>
-        <summary>Is this Case Converter free?</summary>
+        <summary>这个大小写转换器免费吗？</summary>
         <p>
-            Yes, this online Case Converter is completely free to use.
+            是的，这个在线大小写转换器完全免费使用。
         </p>
     </details>
 
     <details>
-        <summary>Can I convert large amounts of text?</summary>
+        <summary>可以转换大量文本吗？</summary>
         <p>
-            Yes, you can paste long paragraphs, articles, and documents for conversion.
+            可以，您可以粘贴长段落、文章和文档进行转换。
         </p>
     </details>
 
     <details>
-        <summary>Does the tool store my text?</summary>
+        <summary>该工具会存储我的文本吗？</summary>
         <p>
-            No. Text is processed instantly and is not stored.
+            不会。文本即时处理，不会存储。
         </p>
     </details>
 
@@ -110,7 +110,7 @@
     function copyResult() {
         const result = document.getElementById('case-result').value;
         navigator.clipboard.writeText(result).then(() => {
-            alert('Text copied to clipboard!');
+            alert('文本已复制到剪贴板！');
         });
     }
 </script>

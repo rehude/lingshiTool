@@ -1,99 +1,95 @@
 {% extends "base.html" %}
 
-{% block title %}Age Calculator - Free Online Tools{% endblock %}
-{% block description %}Calculate your exact age in years, months, days, hours, and minutes with our easy-to-use Age Calculator.{% endblock %}
+{% block title %}年龄计算器 - 免费在线工具{% endblock %}
+{% block description %}使用我们易于操作的年龄计算器，精确计算您的年龄（年、月、日、小时和分钟）。{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Age Calculator</h1>
-        <p>Find out exactly how old you are down to the day.</p>
+        <h1>年龄计算器</h1>
+        <p>精确了解您的年龄，结果精确到天。</p>
     </div>
 
     <div class="tool-container">
         <div class="input-group">
-            <label for="birth-date">Enter your Date of Birth:</label>
+            <label for="birth-date">请输入您的出生日期：</label>
             <input type="date" id="birth-date" required>
         </div>
-        <button class="btn" onclick="calculateAge()">Calculate Age</button>
+        <button class="btn" onclick="calculateAge()">计算年龄</button>
 
         <div id="result" class="result-area">
-            <h3>Your Age Is:</h3>
+            <h3>您的年龄是：</h3>
             <div id="age-result-content"></div>
         </div>
     </div>
 </div>
 <div class="seo-content">
 
-    <h2>How to Use the Age Calculator</h2>
+    <h2>如何使用年龄计算器</h2>
     <p>
-        Our free Age Calculator helps you determine your exact age in years,
-        months, and days. Simply select your date of birth and click the
-        Calculate Age button to get instant results. The tool automatically
-        compares your birth date with today's date and provides accurate age calculations.
+        我们的免费年龄计算器可帮助您精确计算年龄（年、月、日）。
+        只需选择您的出生日期，点击"计算年龄"按钮即可获得即时结果。
+        该工具会自动将您的出生日期与今天的日期进行比较，提供准确的年龄计算结果。
     </p>
 
-    <h2>Why Use an Online Age Calculator?</h2>
+    <h2>为什么使用在线年龄计算器？</h2>
     <p>
-        Age calculations are useful for school admissions, job applications,
-        government forms, insurance records, retirement planning, and personal use.
-        Instead of calculating manually, our tool provides quick and accurate results.
+        年龄计算在学校入学、求职申请、政府表格、保险记录、退休规划
+        以及个人用途中都非常实用。无需手动计算，我们的工具可提供快速准确的结果。
     </p>
 
-    <h2>Benefits of Our Age Calculator</h2>
+    <h2>我们年龄计算器的优势</h2>
     <ul>
-        <li>Instant age calculation.</li>
-        <li>Accurate results in years, months, and days.</li>
-        <li>Simple and user-friendly interface.</li>
-        <li>Works on mobile, tablet, and desktop devices.</li>
-        <li>Completely free with no registration required.</li>
+        <li>即时年龄计算。</li>
+        <li>精确到年、月、日的准确结果。</li>
+        <li>简洁友好的用户界面。</li>
+        <li>支持手机、平板和电脑设备。</li>
+        <li>完全免费，无需注册。</li>
     </ul>
 
-    <h2>Common Uses of Age Calculation</h2>
+    <h2>年龄计算的常见用途</h2>
     <p>
-        People use age calculators for educational admissions, employment
-        eligibility checks, sports registrations, visa applications,
-        medical records, and retirement planning. Accurate age information
-        is often required in official documentation.
+        人们使用年龄计算器用于教育入学、就业资格审核、体育注册、
+        签证申请、医疗记录和退休规划。官方文件通常需要准确的年龄信息。
     </p>
 
-    <h2>Frequently Asked Questions</h2>
+    <h2>常见问题</h2>
 
     <details>
-        <summary>How is age calculated?</summary>
+        <summary>年龄是如何计算的？</summary>
         <p>
-            The calculator compares your birth date with the current date
-            and determines the difference in years, months, and days.
+            计算器将您的出生日期与当前日期进行比较，
+            计算出年、月、日的差值。
         </p>
     </details>
 
     <details>
-        <summary>Is this Age Calculator free?</summary>
+        <summary>这个年龄计算器免费吗？</summary>
         <p>
-            Yes, our online Age Calculator is completely free to use.
+            是的，我们的在线年龄计算器完全免费使用。
         </p>
     </details>
 
     <details>
-        <summary>Can I calculate age for future dates?</summary>
+        <summary>可以计算未来日期的年龄吗？</summary>
         <p>
-            The tool is designed primarily for calculating current age based
-            on your date of birth, but it can be expanded to support future-date calculations.
+            该工具主要根据您的出生日期计算当前年龄，
+            但也可以扩展支持未来日期的计算。
         </p>
     </details>
 
     <details>
-        <summary>Is the calculation accurate?</summary>
+        <summary>计算结果准确吗？</summary>
         <p>
-            Yes, the calculator uses standard date calculations to provide accurate results.
+            是的，计算器使用标准日期计算方法提供准确的结果。
         </p>
     </details>
 
     <details>
-        <summary>Can I use this tool on my mobile phone?</summary>
+        <summary>我可以在手机上使用这个工具吗？</summary>
         <p>
-            Yes, the Age Calculator is fully responsive and works on smartphones,
-            tablets, laptops, and desktop computers.
+            是的，年龄计算器完全响应式设计，可在智能手机、
+            平板、笔记本电脑和台式电脑上正常使用。
         </p>
     </details>
 
@@ -105,7 +101,7 @@
     function calculateAge() {
         const birthDateInput = document.getElementById('birth-date').value;
         if (!birthDateInput) {
-            alert('Please select a date');
+            alert('请选择日期');
             return;
         }
 
@@ -128,9 +124,9 @@
         }
 
         const resultContent = `
-            <p><strong>${years}</strong> Years</p>
-            <p><strong>${months}</strong> Months</p>
-            <p><strong>${days}</strong> Days</p>
+            <p><strong>${years}</strong> 年</p>
+            <p><strong>${months}</strong> 个月</p>
+            <p><strong>${days}</strong> 天</p>
         `;
 
         const resultDiv = document.getElementById('result');

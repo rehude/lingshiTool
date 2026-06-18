@@ -1,33 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}Unit Converter - Free Online Tools{% endblock %}
-{% block description %}Convert between common units like Length, Weight, and Temperature instantly.{% endblock %}
+{% block title %}单位换算 - 免费在线工具{% endblock %}
+{% block description %}即时转换长度、重量、温度等常用单位。{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="tool-header text-center">
-        <h1>Unit Converter</h1>
-        <p>Convert distance, weight, and temperature quickly.</p>
+        <h1>单位换算</h1>
+        <p>快速转换距离、重量和温度。</p>
     </div>
 
     <div class="tool-container">
         <div class="input-group">
-            <label for="category">Category:</label>
+            <label for="category">类别：</label>
             <select id="category" onchange="updateUnits()">
-                <option value="length">Length (km to m, etc.)</option>
-                <option value="weight">Weight (kg to lb, etc.)</option>
-                <option value="temp">Temperature (C to F, etc.)</option>
+                <option value="length">长度（公里转米等）</option>
+                <option value="weight">重量（公斤转磅等）</option>
+                <option value="temp">温度（摄氏转华氏等）</option>
             </select>
         </div>
 
         <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div class="input-group">
-                <label for="input-val">From:</label>
+                <label for="input-val">从：</label>
                 <input type="number" id="input-val" value="1" oninput="convert()">
                 <select id="from-unit" onchange="convert()"></select>
             </div>
             <div class="input-group">
-                <label for="output-val">To:</label>
+                <label for="output-val">到：</label>
                 <input type="number" id="output-val" readonly>
                 <select id="to-unit" onchange="convert()"></select>
             </div>
@@ -40,55 +40,54 @@
 </div>
 <div class="seo-content">
 
-    <h2>How to Use the Unit Converter</h2>
+    <h2>如何使用单位换算工具</h2>
     <p>
-        Our free Unit Converter helps you quickly convert measurements between different units.
-        Simply enter a value, select the source unit and target unit, and get instant results.
+        我们的免费单位换算工具帮助您快速在不同单位之间进行换算。
+        只需输入数值，选择源单位和目标单位，即可即时获得结果。
     </p>
 
-    <h2>Supported Conversion Categories</h2>
+    <h2>支持的换算类别</h2>
     <ul>
-        <li><strong>Length:</strong> Meters, Kilometers, Miles, Feet, Inches.</li>
-        <li><strong>Weight:</strong> Kilograms, Grams, Pounds, Ounces.</li>
-        <li><strong>Temperature:</strong> Celsius, Fahrenheit, Kelvin.</li>
-        <li><strong>Volume:</strong> Liters, Milliliters, Gallons.</li>
-        <li><strong>Speed:</strong> Kilometers per hour, Miles per hour, Meters per second.</li>
+        <li><strong>长度：</strong>米、公里、英里、英尺、英寸。</li>
+        <li><strong>重量：</strong>千克、克、磅、盎司。</li>
+        <li><strong>温度：</strong>摄氏度、华氏度、开尔文。</li>
+        <li><strong>体积：</strong>升、毫升、加仑。</li>
+        <li><strong>速度：</strong>公里/小时、英里/小时、米/秒。</li>
     </ul>
 
-    <h2>Why Use an Online Unit Converter?</h2>
+    <h2>为什么使用在线单位换算工具？</h2>
     <p>
-        Unit conversions are commonly needed in education, engineering, science,
-        cooking, travel, fitness tracking, and everyday calculations.
-        Our tool provides fast and accurate conversions without requiring manual formulas.
+        单位换算在教育、工程、科学、烹饪、旅行、健身和日常计算中经常需要。
+        我们的工具无需手动公式即可提供快速准确的换算。
     </p>
 
-    <h2>Frequently Asked Questions</h2>
+    <h2>常见问题</h2>
 
     <details>
-        <summary>What is a Unit Converter?</summary>
+        <summary>什么是单位换算工具？</summary>
         <p>
-            A Unit Converter is a tool that converts values from one measurement unit to another.
+            单位换算工具是一种将数值从一种测量单位转换为另一种的工具。
         </p>
     </details>
 
     <details>
-        <summary>Is the Unit Converter free?</summary>
+        <summary>单位换算工具是免费的吗？</summary>
         <p>
-            Yes, this tool is completely free and available online.
+            是的，这个工具完全免费，可在线使用。
         </p>
     </details>
 
     <details>
-        <summary>Are the conversion results accurate?</summary>
+        <summary>换算结果准确吗？</summary>
         <p>
-            Yes, all calculations use standard conversion formulas.
+            是的，所有计算均使用标准换算公式。
         </p>
     </details>
 
     <details>
-        <summary>Can I use it on mobile devices?</summary>
+        <summary>我可以在移动设备上使用吗？</summary>
         <p>
-            Yes, the converter works on desktops, tablets, and smartphones.
+            是的，该工具可在台式机、平板电脑和智能手机上使用。
         </p>
     </details>
 

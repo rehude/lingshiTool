@@ -1,0 +1,72 @@
+[
+  {
+    "id": "image-format-converter",
+    "name": "图片格式转换器",
+    "description": "在JPG、PNG、WEBP及其他流行格式之间转换图片。",
+    "icon": "fa-image",
+    "has_python": false
+  },
+  {
+    "id": "meta-tag-generator",
+    "name": "元标签生成器",
+    "description": "即时为你的网站生成SEO元标签。",
+    "icon": "fa-code",
+    "has_python": false
+  },
+  {
+    "id": "qr-code-generator",
+    "name": "二维码生成器",
+    "description": "即时为网址和文本生成二维码。",
+    "icon": "fa-qrcode",
+    "has_python": false
+  },
+  {
+    "id": "bmi-calculator",
+    "name": "BMI计算器",
+    "description": "通过身高和体重即时计算你的身体质量指数。",
+    "icon": "fa-heartbeat",
+    "has_python": false
+  },
+  {
+    "id": "age-calculator",
+    "name": "年龄计算器",
+    "description": "精确计算你的岁数，精确到年、月、日。",
+    "icon": "fa-calendar-alt",
+    "has_python": false
+  },
+  {
+    "id": "word-counter",
+    "name": "字数统计器",
+    "description": "分析文本的字数、字符数等统计信息。",
+    "icon": "fa-text-height",
+    "has_python": false
+  },
+  {
+    "id": "password-generator",
+    "name": "密码生成器",
+    "description": "使用自定义选项生成安全随机的密码。",
+    "icon": "fa-lock",
+    "has_python": false
+  },
+  {
+    "id": "case-converter",
+    "name": "大小写转换器",
+    "description": "轻松转换文本为不同的大小写格式。",
+    "icon": "fa-font",
+    "has_python": false
+  },
+  {
+    "id": "unit-converter",
+    "name": "单位转换器",
+    "description": "在不同计量单位之间快速转换。",
+    "icon": "fa-exchange-alt",
+    "has_python": false
+  },
+  {
+    "id": "image-converter",
+    "name": "图片转PDF",
+    "description": "即时将你的图片转换为高质量的PDF文件。",
+    "icon": "fa-file-pdf",
+    "has_python": true
+  }
+]
